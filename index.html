@@ -20,6 +20,16 @@ nav span{padding:28px 0 23px;white-space:nowrap}
 nav .active{color:#075be4;border-bottom:3px solid #075be4}
 .top-cta,.main-cta{border:0;color:white;font:700 15px 'Vazirmatn',sans-serif;background:linear-gradient(110deg,#087bf4,#0644bb);border-radius:40px;box-shadow:0 9px 18px #0757ca35;padding:14px 26px;white-space:nowrap}
 .top-cta{font-size:14px}.main-cta{position:relative;isolation:isolate;z-index:0}.main-cta::after{content:'';position:absolute;inset:0;padding:2.5px;border-radius:inherit;background:conic-gradient(from var(--frino-angle,0deg),transparent 0deg,transparent 286deg,#b87900 306deg,#ffd700 324deg,#fff1a6 336deg,#e6a700 348deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:2;animation:frinoLightOrbit 2.4s linear infinite}@property --frino-angle{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes frinoLightOrbit{to{--frino-angle:360deg}}@media(prefers-reduced-motion:reduce){.main-cta::after{animation:none}}.menu{display:grid;place-items:center;width:42px;height:42px;color:#12469e;font-size:27px;line-height:1;cursor:default;user-select:none}
+.menu{border:0;background:transparent;padding:0;font-family:inherit}
+.menu:focus-visible,.side-panel a:focus-visible{outline:3px solid #1688f5;outline-offset:4px;border-radius:8px}
+.menu-backdrop{position:fixed;inset:0;background:rgba(5,18,48,.38);z-index:20}
+.side-panel{position:fixed;top:0;right:0;width:50vw;height:100vh;height:100dvh;overflow-y:auto;padding:30px 22px;background:linear-gradient(155deg,#f8fbff,#e5efff);border-left:1px solid #d4e3fb;box-shadow:-12px 0 35px #102b5d20;z-index:21}
+.side-panel[hidden],.menu-backdrop[hidden]{display:none}
+.side-panel nav{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:24px}
+.side-panel nav a{display:block;padding:16px 10px;color:#142b55;text-decoration:none;font-size:16px;font-weight:800;border-bottom:1px solid #d8e4f5}
+.side-panel nav a:last-child{border-bottom:0}
+.side-panel nav a:active{color:#0878ef}
+@media(max-width:600px){.side-panel{padding:24px 14px}.side-panel nav a{font-size:14px;padding:14px 6px}}
 .header-rotator{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 150px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Vazirmatn',Tahoma,sans-serif;font-size:clamp(15px,1.55vw,20px);font-weight:900;letter-spacing:-.65px;text-align:center;background:linear-gradient(100deg,#0751bd 0%,#087ff5 48%,#123b88 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 10px #0878ef20;opacity:1}
 .header-rotator.is-changing{animation:headerTextSwap .55s cubic-bezier(.2,.75,.25,1)}
 @keyframes headerTextSwap{0%{opacity:0;transform:translate(-50%,calc(-50% + 12px));filter:blur(4px)}100%{opacity:1;transform:translate(-50%,-50%);filter:blur(0)}}
@@ -98,11 +108,21 @@ footer .logo{color:#f5f8ff;font-size:27px}footer .logo-mark{color:#27a2ff}
 </style>
 </head>
 <body>
-<div class="page">
+<div class="page" id="top">
 <header>
-  <div class="menu">☰</div>
+  <button class="menu" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidePanel">☰</button>
   <div class="header-rotator" id="headerRotator" aria-live="polite" aria-atomic="true">بدون ثبت‌نام</div>
 </header>
+<div class="menu-backdrop" id="menuBackdrop" hidden></div>
+<aside class="side-panel" id="sidePanel" aria-label="منوی اصلی" hidden>
+  <nav aria-label="ناوبری اصلی">
+    <a href="#top" data-menu-link>خانه</a>
+    <a href="#features" data-menu-link>ویژگی‌ها</a>
+    <a href="#education" data-menu-link>آموزش</a>
+    <a href="#faq" data-menu-link>سوالات متداول</a>
+    <a href="#about" data-menu-link>درباره ما</a>
+  </nav>
+</aside>
 <main>
 <section class="hero">
   <div class="hero-art"><img alt="" src="data:image/webp;base64,Xc2IxYMN/iapu3peO875i828ZphoUdQTQtXlxCbOu1lc7sgcDK8nzNBQnu8Qx781fESslCB0YvC8Cha9sKfpVM39ODDgBwsS2I4XQX04eg5QVlYzQsc8PodJg2jFEc4GzxYBGM8nyJO6v0+C0LCM0fNe+b2WwjofeBJ37kmzRna+TxT6COFesyhyvem++HIEBJHJOqgxFxnwuQV6+VKB1LiXwt6s/TO+ZklgaBmOeK/E6AEZbNlsupUDuHIiQ2oOewZB8ktEV45/QOfNu4ydkqQ8SeQguMLGCvCwskxr9pGrpL0+QSK4gtmOe/PJZw928YnOyjyR3ayoeZRGoEMosdbljDh66Vzv/WDrqcSGBk4dJftm+Onyq76I0bI0dFpTC4acddC9QdHAj+jIHZPNjgAAAA"></div>
@@ -112,7 +132,7 @@ footer .logo{color:#f5f8ff;font-size:27px}footer .logo-mark{color:#27a2ff}
     <div class="hero-actions"><div class="main-cta">شروع ساخت رزومه ✦</div></div>
   </div>
 </section>
-<section class="features">
+<section class="features" id="features">
   <div class="feature"><div class="ico"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><defs><linearGradient id="editBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9e2ff"/><stop offset=".45" stop-color="#278ff2"/><stop offset="1" stop-color="#0750b8"/></linearGradient><linearGradient id="editEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0750a8"/><stop offset="1" stop-color="#032b69"/></linearGradient></defs><ellipse cx="32" cy="54" rx="19" ry="4.5" fill="#0750a8" opacity=".2"/><g transform="rotate(42 32 31)"><path d="M25 10h14v35H25z" fill="url(#editBody)" stroke="#d7f1ff" stroke-width="1.5"/><path d="M25 40h14v6H25z" fill="url(#editEdge)"/><path d="m25 46 7 10 7-10z" fill="#0750a8" stroke="#d7f1ff" stroke-width="1.2"/><path d="m29 50 3 6 3-6" fill="#d9efff"/><path d="M29 13v23" stroke="#fff" stroke-opacity=".65" stroke-width="2.2" stroke-linecap="round"/><path d="M25 10q7-6 14 0" fill="#8fd5ff" stroke="#e7f7ff" stroke-width="1.3"/></g></svg></div><strong>آزادی در ویرایش</strong><small>رزومه‌ات را مطابق سلیقه‌ات ویرایش کن</small></div>
   <div class="feature"><div class="ico"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><defs><linearGradient id="freeCoinSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0750b8"/><stop offset="1" stop-color="#062d75"/></linearGradient><linearGradient id="freeCoinFace" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#70c5ff"/><stop offset=".48" stop-color="#1687f5"/><stop offset="1" stop-color="#0751c7"/></linearGradient><linearGradient id="freeCoinShine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="freeCoinShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><ellipse cx="32" cy="53" rx="19" ry="5" fill="#063d91" opacity=".25" filter="url(#freeCoinShadow)"/><path d="M12 25v11c0 8.3 8.9 15 20 15s20-6.7 20-15V25H12Z" fill="url(#freeCoinSide)" stroke="#063d91" stroke-width="1.4"/><path d="M12 25v8c0 8.3 8.9 15 20 15s20-6.7 20-15v-8" fill="none" stroke="#8acbff" stroke-opacity=".55" stroke-width="1.2"/><ellipse cx="32" cy="24" rx="20" ry="15.5" fill="url(#freeCoinFace)" stroke="#d5efff" stroke-width="1.7"/><ellipse cx="32" cy="23.5" rx="15.5" ry="11.5" fill="none" stroke="#d9f1ff" stroke-opacity=".7" stroke-width="1.2"/><path d="M19 16c4-4.5 12-7 19-3" fill="none" stroke="url(#freeCoinShine)" stroke-width="2.4" stroke-linecap="round"/><text x="32" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#fff" stroke="#0751b8" stroke-opacity=".45" stroke-width=".7" paint-order="stroke">0</text><path d="m46 11 1.8 3.7 3.7 1.8-3.7 1.8-1.8 3.7-1.8-3.7-3.7-1.8 3.7-1.8 1.8-3.7Z" fill="#a8ddff" stroke="#fff" stroke-width=".7"/></svg></div><strong>کاملاً رایگان</strong><small>بدون نیاز به ثبت‌نام</small></div>
   <div class="feature"><div class="ico"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><defs><linearGradient id="downTray" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7bcaff"/><stop offset="1" stop-color="#0751bd"/></linearGradient><linearGradient id="downArrow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f3ff"/><stop offset=".5" stop-color="#58b5ff"/><stop offset="1" stop-color="#0870df"/></linearGradient></defs><ellipse cx="32" cy="53" rx="20" ry="4" fill="#0750a8" opacity=".2"/><path d="M12 36v12q0 4 5 4h30q5 0 5-4V36" fill="url(#downTray)" stroke="#d8f2ff" stroke-width="1.6"/><path d="M17 40v7h30v-7" fill="none" stroke="#043c8b" stroke-width="2.4" stroke-linecap="round"/><path d="M27 9h10v21h10L32 46 17 30h10z" fill="url(#downArrow)" stroke="#e6f7ff" stroke-width="1.8" stroke-linejoin="round"/><path d="M30 12v18" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/></svg></div><strong>دانلود فوری</strong><small>با کیفیت بالا</small></div>
@@ -146,6 +166,28 @@ footer .logo{color:#f5f8ff;font-size:27px}footer .logo-mark{color:#27a2ff}
       rotator.classList.add('is-changing');
     }, 1000);
   }
+
+  const menuToggle = document.getElementById('menuToggle');
+  const sidePanel = document.getElementById('sidePanel');
+  const menuBackdrop = document.getElementById('menuBackdrop');
+  const closeMenu = () => {
+    sidePanel.hidden = true;
+    menuBackdrop.hidden = true;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'باز کردن منو');
+  };
+  const toggleMenu = () => {
+    const opening = sidePanel.hidden;
+    sidePanel.hidden = !opening;
+    menuBackdrop.hidden = !opening;
+    menuToggle.setAttribute('aria-expanded', String(opening));
+    menuToggle.setAttribute('aria-label', opening ? 'بستن منو' : 'باز کردن منو');
+  };
+  menuToggle.addEventListener('click', toggleMenu);
+  menuBackdrop.addEventListener('click', closeMenu);
+  sidePanel.querySelectorAll('[data-menu-link]').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
 
   const featureCards = document.querySelectorAll('.features .feature');
   if ('IntersectionObserver' in window) {
