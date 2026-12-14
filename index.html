@@ -42,6 +42,7 @@ h1{font-size:clamp(56px,7vw,100px);line-height:1;margin:0 0 12px;color:#0759c9;f
 .subtitle{font-size:clamp(26px,3.2vw,43px);font-weight:900;line-height:1.45;margin:0 0 4px}
 .slogan{font-size:25px;font-weight:800;margin:0 0 24px}.slogan:after{content:'';display:block;width:150px;height:14px;border-top:4px solid #1688f5;border-radius:50%;transform:rotate(-8deg)}
 .description{font-family:'Estedad','Vazirmatn',Tahoma,sans-serif;font-size:20px;font-weight:700;letter-spacing:-.35px;line-height:2;margin:18px 0 24px;max-width:600px;color:#263957}
+.description{white-space:pre-line;min-height:4em}.typing-cursor{display:inline-block;width:2px;height:1.15em;margin-right:3px;vertical-align:-.18em;background:#0878ef;animation:typingBlink .8s steps(2,start) infinite}@keyframes typingBlink{to{visibility:hidden}}@media(prefers-reduced-motion:reduce){.typing-cursor{animation:none}}
 .hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .main-cta{font-size:17px;padding:16px 35px;min-width:260px}
 .secondary{font-weight:700;color:#064bb5;font-size:15px}
@@ -130,7 +131,7 @@ footer .logo{color:#f5f8ff;font-size:27px;letter-spacing:6px;justify-content:cen
   <div class="hero-art"><img alt="" src="data:image/webp;base64,Xc2IxYMN/iapu3peO875i828ZphoUdQTQtXlxCbOu1lc7sgcDK8nzNBQnu8Qx781fESslCB0YvC8Cha9sKfpVM39ODDgBwsS2I4XQX04eg5QVlYzQsc8PodJg2jFEc4GzxYBGM8nyJO6v0+C0LCM0fNe+b2WwjofeBJ37kmzRna+TxT6COFesyhyvem++HIEBJHJOqgxFxnwuQV6+VKB1LiXwt6s/TO+ZklgaBmOeK/E6AEZbNlsupUDuHIiQ2oOewZB8ktEV45/QOfNu4ydkqQ8SeQguMLGCvCwskxr9pGrpL0+QSK4gtmOe/PJZw928YnOyjyR3ayoeZRGoEMosdbljDh66Vzv/WDrqcSGBk4dJftm+Onyq76I0bI0dFpTC4acddC9QdHAj+jIHZPNjgAAAA"></div>
   <div class="hero-copy">
     <h1>FRINO</h1><p class="subtitle">رزومه‌ساز حرفه‌ای و مدرن</p><p class="slogan">ساده، سریع، قدرتمند</p>
-    <p class="description">با FRINO در چند دقیقه یک رزومه حرفه‌ای و جذاب بسازید<br>و یک قدم جلوتر از دیگران باشید!</p>
+    <p class="description" id="heroTyping" aria-label="با FRINO در چند دقیقه یک رزومه حرفه‌ای و جذاب بسازید و یک قدم جلوتر از دیگران باشید!"><span id="heroTypingText" aria-hidden="true"></span><span class="typing-cursor" aria-hidden="true"></span></p>
     <div class="hero-actions"><div class="main-cta">شروع ساخت رزومه ✦</div></div>
   </div>
 </section>
@@ -188,6 +189,41 @@ footer .logo{color:#f5f8ff;font-size:27px;letter-spacing:6px;justify-content:cen
   };
   menuToggle.addEventListener('click', toggleMenu);
   menuBackdrop.addEventListener('click', closeMenu);
+
+  const typingText = document.getElementById('heroTypingText');
+  const typingContainer = document.getElementById('heroTyping');
+  if (typingText && typingContainer) {
+    const fullText = 'با FRINO در چند دقیقه یک رزومه حرفه‌ای و جذاب بسازید\\nو یک قدم جلوتر از دیگران باشید!';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      typingText.textContent = fullText;
+    } else {
+      const characters = Array.from(fullText);
+      let position = 0;
+      let deleting = false;
+      const typeLoop = () => {
+        if (!deleting) {
+          position++;
+          typingText.textContent = characters.slice(0, position).join('');
+          if (position >= characters.length) {
+            deleting = true;
+            window.setTimeout(typeLoop, 1900);
+            return;
+          }
+          window.setTimeout(typeLoop, 62);
+        } else {
+          position--;
+          typingText.textContent = characters.slice(0, position).join('');
+          if (position <= 0) {
+            deleting = false;
+            window.setTimeout(typeLoop, 550);
+            return;
+          }
+          window.setTimeout(typeLoop, 28);
+        }
+      };
+      typeLoop();
+    }
+  }
 
   const featureCards = document.querySelectorAll('.features .feature');
   if ('IntersectionObserver' in window) {
