@@ -149,41 +149,55 @@ footer .logo{color:#f5f8ff;font-size:27px}footer .logo-mark{color:#27a2ff}
     'سازگاری در موبایل'
   ];
   const rotator = document.getElementById('headerRotator');
-  if (!rotator) return;
-  let index = 0;
-  window.setInterval(() => {
-    index = (index + 1) % messages.length;
-    rotator.classList.remove('is-changing');
-    rotator.textContent = messages[index];
-    void rotator.offsetWidth;
-    rotator.classList.add('is-changing');
-  }, 1000);
+  if (rotator) {
+    let index = 0;
+    window.setInterval(() => {
+      index = (index + 1) % messages.length;
+      rotator.classList.remove('is-changing');
+      rotator.textContent = messages[index];
+      void rotator.offsetWidth;
+      rotator.classList.add('is-changing');
+    }, 1000);
+  }
 
-  const resumeImages = ["assets/resumes/InShot_20261214_203819358.jpg","assets/resumes/InShot_20261214_203910965.jpg","assets/resumes/InShot_20261214_203957160.jpg","assets/resumes/InShot_20261214_204033556.jpg"];
+  const resumeImages = ["./assets/resumes/InShot_20261214_203819358.jpg","./assets/resumes/InShot_20261214_203910965.jpg","./assets/resumes/InShot_20261214_203957160.jpg","./assets/resumes/InShot_20261214_204033556.jpg"];
   const resumeStage = document.querySelector('.resume-stage');
   if (resumeStage && resumeImages.length === 4) {
     let resumeIndex = 0;
     let currentSlide = resumeStage.querySelector('img');
     currentSlide.classList.add('is-active');
     currentSlide.removeAttribute('id');
-    resumeImages.forEach(src => { const preload = new Image(); preload.src = src; });
-    window.setInterval(() => {
-      const nextIndex = (resumeIndex + 1) % resumeImages.length;
-      const nextSlide = document.createElement('img');
-      nextSlide.src = resumeImages[nextIndex];
-      nextSlide.alt = 'نمونه رزومه حرفه‌ای ' + (nextIndex + 1);
-      nextSlide.decoding = 'async';
-      resumeStage.appendChild(nextSlide);
-      requestAnimationFrame(() => {
-        currentSlide.classList.remove('is-active');
-        currentSlide.classList.add('is-exiting');
-        nextSlide.classList.add('is-entering');
-      });
-      const previousSlide = currentSlide;
-      currentSlide = nextSlide;
-      resumeIndex = nextIndex;
-      window.setTimeout(() => previousSlide.remove(), 800);
-    }, 2600);
+
+    const loadedSlides = resumeImages.map(src => new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve({src, ok:true});
+      img.onerror = () => resolve({src, ok:false});
+      img.src = src;
+    }));
+
+    Promise.all(loadedSlides).then(results => {
+      const availableImages = results.filter(item => item.ok).map(item => item.src);
+      if (availableImages.length < 2) return;
+      const firstIndex = availableImages.indexOf(resumeImages[0]);
+      resumeIndex = firstIndex >= 0 ? firstIndex : 0;
+      window.setInterval(() => {
+        const nextIndex = (resumeIndex + 1) % availableImages.length;
+        const nextSlide = document.createElement('img');
+        nextSlide.src = availableImages[nextIndex];
+        nextSlide.alt = 'نمونه رزومه حرفه‌ای ' + (nextIndex + 1);
+        nextSlide.decoding = 'sync';
+        resumeStage.appendChild(nextSlide);
+        requestAnimationFrame(() => {
+          currentSlide.classList.remove('is-active');
+          currentSlide.classList.add('is-exiting');
+          nextSlide.classList.add('is-entering');
+        });
+        const previousSlide = currentSlide;
+        currentSlide = nextSlide;
+        resumeIndex = nextIndex;
+        window.setTimeout(() => previousSlide.remove(), 800);
+      }, 2600);
+    });
   }
 
   const featureCards = document.querySelectorAll('.features .feature');
