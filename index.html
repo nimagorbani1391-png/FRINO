@@ -173,6 +173,7 @@ footer .logo{color:#f5f8ff;font-size:27px;letter-spacing:6px;justify-content:cen
   const closeMenu = () => {
     sidePanel.hidden = true;
     menuBackdrop.hidden = true;
+    menuToggle.textContent = '☰';
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'باز کردن منو');
   };
@@ -180,6 +181,7 @@ footer .logo{color:#f5f8ff;font-size:27px;letter-spacing:6px;justify-content:cen
     const opening = sidePanel.hidden;
     sidePanel.hidden = !opening;
     menuBackdrop.hidden = !opening;
+    menuToggle.textContent = opening ? '×' : '☰';
     menuToggle.setAttribute('aria-expanded', String(opening));
     menuToggle.setAttribute('aria-label', opening ? 'بستن منو' : 'باز کردن منو');
   };
