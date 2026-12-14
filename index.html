@@ -37,6 +37,11 @@ h1{font-size:clamp(56px,7vw,100px);line-height:1;margin:0 0 12px;color:#0759c9;f
 .hero-art img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 .features{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:8px 0 55px}
 .feature{min-height:150px;border-radius:27px;border:1px solid #fff;background:linear-gradient(145deg,#ffffffd9,#edf3ffdb);box-shadow:0 10px 22px #194a9618,inset 0 1px 0 #fff;padding:19px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.features .feature{opacity:0;transform:translateX(72px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1);will-change:opacity,transform}
+.features .feature:nth-child(even){transform:translateX(-72px)}
+.features .feature.is-visible{opacity:1;transform:translateX(0)}
+.features .feature:nth-child(1){transition-delay:0ms}.features .feature:nth-child(2){transition-delay:100ms}.features .feature:nth-child(3){transition-delay:200ms}.features .feature:nth-child(4){transition-delay:300ms}.features .feature:nth-child(5){transition-delay:400ms}
+@media(prefers-reduced-motion:reduce){.features .feature,.features .feature:nth-child(even){opacity:1;transform:none;transition:none;will-change:auto}}
 .feature .ico{font-size:38px;color:#0879ed;line-height:1.2;margin-bottom:8px;text-shadow:0 4px 8px #0879ed30}
 .feature strong{font-size:17px;font-weight:800}.feature small{font-size:14px;color:#44516b;margin-top:5px}
 .why{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:25px;min-height:330px;margin:0 0 38px;padding:22px 30px;border-radius:48px;background:linear-gradient(110deg,#dce9ffb8,#ffffff8c);border:1px solid #ffffffd9;box-shadow:0 14px 34px #234f9a13}
@@ -142,6 +147,21 @@ footer .logo{color:#f5f8ff;font-size:27px}footer .logo-mark{color:#27a2ff}
     void rotator.offsetWidth;
     rotator.classList.add('is-changing');
   }, 1000);
+
+  const featureCards = document.querySelectorAll('.features .feature');
+  if ('IntersectionObserver' in window) {
+    const featureObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+    featureCards.forEach(card => featureObserver.observe(card));
+  } else {
+    featureCards.forEach(card => card.classList.add('is-visible'));
+  }
 })();
 </script>
 </body>
