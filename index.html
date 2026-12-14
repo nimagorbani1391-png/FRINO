@@ -57,15 +57,6 @@ h1{font-size:clamp(56px,7vw,100px);line-height:1;margin:0 0 12px;color:#0759c9;f
 .why-copy ul{list-style:none;padding:0;margin:0;display:grid;gap:11px;font-size:17px;font-weight:600}
 .why-copy li:after{content:'✓';display:inline-grid;place-items:center;width:21px;height:21px;margin-right:10px;border-radius:50%;background:#0876ed;color:white;font-size:13px;font-weight:900}
 
-.resume-showcase{margin:0 0 42px;padding:24px 18px 30px;border-radius:36px;background:linear-gradient(135deg,#ffffffb8,#eaf1ffad);border:1px solid #ffffffd9;box-shadow:0 14px 34px #234f9a13;text-align:center}
-.resume-showcase h2{font-size:clamp(24px,3vw,36px);font-weight:900;margin:0 0 20px;color:#102b5d}
-.resume-stage{position:relative;width:100%;height:clamp(340px,58vh,570px);overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate}
-.resume-stage img{position:absolute;top:50%;left:50%;display:block;height: min(100%,540px);width:auto;max-width:min(78vw,330px);aspect-ratio:9/16;object-fit:contain;border-radius:10px;box-shadow:0 16px 36px #102b5d26;opacity:0;transform:translate(145%,-50%) scale(.84);transition:transform .72s cubic-bezier(.22,.75,.25,1),opacity .55s ease;will-change:transform,opacity}
-.resume-stage img.is-active{opacity:1;transform:translate(-50%,-50%) scale(.88);z-index:2}
-.resume-stage img.is-entering{opacity:1;transform:translate(-50%,-50%) scale(.88);z-index:3}
-.resume-stage img.is-exiting{opacity:0;transform:translate(-245%,-50%) scale(.82);z-index:1}
-@media(max-width:600px){.resume-showcase{padding:20px 10px 24px;border-radius:24px;margin-bottom:24px}.resume-showcase h2{font-size:24px;margin-bottom:14px}.resume-stage{height:min(58svh,470px);min-height:300px}.resume-stage img{height:100%;max-width:min(76vw,260px);border-radius:8px}}
-@media(prefers-reduced-motion:reduce){.resume-stage img{transition:none}.resume-stage img.is-active,.resume-stage img.is-entering{transform:translate(-50%,-50%) scale(.88)}}
 
 footer{margin:0;background:#0b1838;color:#e9efff;padding:30px max(20px,calc((100% - 1340px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}
 footer .logo{color:#f5f8ff;font-size:27px}footer .logo-mark{color:#27a2ff}
@@ -128,10 +119,6 @@ footer .logo{color:#f5f8ff;font-size:27px}footer .logo-mark{color:#27a2ff}
   <div class="feature"><div class="ico"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><defs><linearGradient id="docFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5fcff"/><stop offset="1" stop-color="#a7dfff"/></linearGradient><linearGradient id="docBack" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1689ed"/><stop offset="1" stop-color="#06449e"/></linearGradient></defs><ellipse cx="32" cy="54" rx="20" ry="4" fill="#0750a8" opacity=".2"/><path d="m17 13 25-4 9 8v29l-27 5-7-7z" fill="url(#docBack)" stroke="#ccecff" stroke-width="1.4"/><path d="M15 17q0-3 4-4l23-4v34l-23 5q-4 1-4-3z" fill="url(#docFront)" stroke="#fff" stroke-width="1.5"/><path d="M42 9v9h9" fill="#7dcaff" stroke="#e8f7ff" stroke-width="1.2"/><path d="M22 23h13M22 29h18M22 35h12" stroke="#1680d9" stroke-width="2.4" stroke-linecap="round"/><path d="m43 30 2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.7 5.2-.8z" fill="#1689ed" stroke="#e5f6ff" stroke-width="1.1"/></svg></div><strong>طرح‌های حرفه‌ای</strong><small>با قالب‌های جذاب و مدرن</small></div>
   <div class="feature"><div class="ico"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><defs><linearGradient id="boltFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2a6"/><stop offset=".35" stop-color="#ffc247"/><stop offset="1" stop-color="#e47708"/></linearGradient><linearGradient id="boltSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bd5a00"/><stop offset="1" stop-color="#783500"/></linearGradient></defs><ellipse cx="32" cy="54" rx="16" ry="4" fill="#9b5700" opacity=".2"/><path d="m36 7-19 27h12l-3 23 22-32H35z" transform="translate(2 2)" fill="url(#boltSide)" stroke="#9b4a00" stroke-width="1.2" stroke-linejoin="round"/><path d="m36 7-19 27h12l-3 23 22-32H35z" fill="url(#boltFace)" stroke="#fff0bd" stroke-width="1.5" stroke-linejoin="round"/><path d="m35 12-12 19h9l-2 16 13-22h-9z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" stroke-linejoin="round"/></svg></div><strong>سریع و آسان</strong><small>در چند کلیک رزومه بسازید</small></div>
 </section>
-<section class="resume-showcase" aria-label="نمونه رزومه‌ها">
-  <h2>نمونه رزومه‌ها</h2>
-  <div class="resume-stage"><img id="resumePreview" src="assets/resumes/InShot_20261214_203819358.jpg" alt="نمونه رزومه حرفه‌ای" loading="lazy"></div>
-</section>
 </main>
 </div>
 <footer>
@@ -158,46 +145,6 @@ footer .logo{color:#f5f8ff;font-size:27px}footer .logo-mark{color:#27a2ff}
       void rotator.offsetWidth;
       rotator.classList.add('is-changing');
     }, 1000);
-  }
-
-  const resumeImages = ["./assets/resumes/InShot_20261214_203819358.jpg","./assets/resumes/InShot_20261214_203910965.jpg","./assets/resumes/InShot_20261214_203957160.jpg","./assets/resumes/InShot_20261214_204033556.jpg"];
-  const resumeStage = document.querySelector('.resume-stage');
-  if (resumeStage && resumeImages.length === 4) {
-    let resumeIndex = 0;
-    let currentSlide = resumeStage.querySelector('img');
-    currentSlide.classList.add('is-active');
-    currentSlide.removeAttribute('id');
-
-    const loadedSlides = resumeImages.map(src => new Promise(resolve => {
-      const img = new Image();
-      img.onload = () => resolve({src, ok:true});
-      img.onerror = () => resolve({src, ok:false});
-      img.src = src;
-    }));
-
-    Promise.all(loadedSlides).then(results => {
-      const availableImages = results.filter(item => item.ok).map(item => item.src);
-      if (availableImages.length < 2) return;
-      const firstIndex = availableImages.indexOf(resumeImages[0]);
-      resumeIndex = firstIndex >= 0 ? firstIndex : 0;
-      window.setInterval(() => {
-        const nextIndex = (resumeIndex + 1) % availableImages.length;
-        const nextSlide = document.createElement('img');
-        nextSlide.src = availableImages[nextIndex];
-        nextSlide.alt = 'نمونه رزومه حرفه‌ای ' + (nextIndex + 1);
-        nextSlide.decoding = 'sync';
-        resumeStage.appendChild(nextSlide);
-        requestAnimationFrame(() => {
-          currentSlide.classList.remove('is-active');
-          currentSlide.classList.add('is-exiting');
-          nextSlide.classList.add('is-entering');
-        });
-        const previousSlide = currentSlide;
-        currentSlide = nextSlide;
-        resumeIndex = nextIndex;
-        window.setTimeout(() => previousSlide.remove(), 800);
-      }, 2600);
-    });
   }
 
   const featureCards = document.querySelectorAll('.features .feature');
