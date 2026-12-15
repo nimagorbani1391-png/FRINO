@@ -28,6 +28,7 @@ nav .active{color:#075be4;border-bottom:3px solid #075be4}
 .side-panel[hidden],.menu-backdrop[hidden]{display:none}
 .side-panel nav{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:24px}
 .side-panel nav a{display:block;padding:16px 10px;color:#142b55;text-decoration:none;font-size:16px;font-weight:800;border-bottom:1px solid #d8e4f5}
+body.builder-open .menu-backdrop{z-index:70}body.builder-open .side-panel{z-index:71}
 .side-panel nav a{display:flex;align-items:center;gap:12px}.menu-item-icon{width:30px;height:30px;flex:0 0 30px;filter:drop-shadow(0 3px 3px #0750a833)}
 .side-panel nav a:last-child{border-bottom:0}
 .side-panel nav a:active{color:#0878ef}
@@ -170,7 +171,7 @@ footer .logo{color:#f5f8ff;font-size:27px;letter-spacing:6px;justify-content:cen
 
 <section id="resumeBuilder" hidden aria-label="محیط ساخت رزومه">
  <div class="rb-shell">
-  <div class="rb-top"><button class="rb-menu" type="button" aria-label="بازگشت به صفحه اصلی" id="rbBack">☰</button><div class="rb-brand">صفحه ساخت</div></div>
+  <div class="rb-top"><button class="rb-menu" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidePanel" id="rbMenuToggle">☰</button><div class="rb-brand">صفحه ساخت</div></div>
   
   <div class="rb-work">
    <section class="rb-panel">
@@ -224,23 +225,42 @@ footer .logo{color:#f5f8ff;font-size:27px;letter-spacing:6px;justify-content:cen
   const menuToggle = document.getElementById('menuToggle');
   const sidePanel = document.getElementById('sidePanel');
   const menuBackdrop = document.getElementById('menuBackdrop');
+  const rbMenuToggle = document.getElementById('rbMenuToggle');
+  const syncMenuButtons = (opening) => {
+    [menuToggle, rbMenuToggle].forEach(button => {
+      if (!button) return;
+      button.textContent = opening ? '×' : '☰';
+      button.setAttribute('aria-expanded', String(opening));
+      button.setAttribute('aria-label', opening ? 'بستن منو' : 'باز کردن منو');
+    });
+  };
   const closeMenu = () => {
     sidePanel.hidden = true;
     menuBackdrop.hidden = true;
-    menuToggle.textContent = '☰';
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'باز کردن منو');
+    syncMenuButtons(false);
   };
   const toggleMenu = () => {
     const opening = sidePanel.hidden;
     sidePanel.hidden = !opening;
     menuBackdrop.hidden = !opening;
-    menuToggle.textContent = opening ? '×' : '☰';
-    menuToggle.setAttribute('aria-expanded', String(opening));
-    menuToggle.setAttribute('aria-label', opening ? 'بستن منو' : 'باز کردن منو');
+    syncMenuButtons(opening);
   };
   menuToggle.addEventListener('click', toggleMenu);
+  rbMenuToggle?.addEventListener('click', toggleMenu);
   menuBackdrop.addEventListener('click', closeMenu);
+  sidePanel.querySelectorAll('[data-menu-link]').forEach(link => {
+    link.addEventListener('click', event => {
+      closeMenu();
+      const href = link.getAttribute('href') || '';
+      if (builder && !builder.hidden && href.startsWith('#')) {
+        event.preventDefault();
+        showHome();
+        const target = document.querySelector(href);
+        target?.scrollIntoView({behavior:'smooth',block:'start'});
+        history.replaceState(null, '', href);
+      }
+    });
+  });
 
   const typingText = document.getElementById('heroTypingText');
   const typingContainer = document.getElementById('heroTyping');
@@ -282,10 +302,9 @@ footer .logo{color:#f5f8ff;font-size:27px;letter-spacing:6px;justify-content:cen
   const builder=document.getElementById('resumeBuilder');
   const homePage=document.querySelector('.page');
   const siteFooter=document.querySelector('footer');
-  const showBuilder=()=>{homePage.hidden=true;siteFooter.hidden=true;builder.hidden=false;document.body.style.background='#020d2b';window.scrollTo(0,0);};
-  const showHome=()=>{builder.hidden=true;homePage.hidden=false;siteFooter.hidden=false;document.body.style.background='';window.scrollTo(0,0);};
+  const showBuilder=()=>{homePage.hidden=true;siteFooter.hidden=true;builder.hidden=false;document.body.classList.add('builder-open');document.body.style.background='#020d2b';window.scrollTo(0,0);};
+  const showHome=()=>{closeMenu();builder.hidden=true;homePage.hidden=false;siteFooter.hidden=false;document.body.classList.remove('builder-open');document.body.style.background='';window.scrollTo(0,0);};
   startBuilder?.addEventListener('click',showBuilder);
-  document.getElementById('rbBack')?.addEventListener('click',showHome);
   const bindPreview=(inputId,previewId,prefix='')=>{const input=document.getElementById(inputId),preview=document.getElementById(previewId);if(!input||!preview)return;const update=()=>preview.textContent=prefix+input.value;input.addEventListener('input',update);update();};
   bindPreview('rbName','rbPreviewName');bindPreview('rbEmail','rbPreviewEmail','✉ ');bindPreview('rbPhone','rbPreviewPhone','☎ ');bindPreview('rbAbout','rbPreviewAbout');
   const about=document.getElementById('rbAbout'),count=document.getElementById('rbCount');const updateCount=()=>count.textContent=about.value.length+' / ۵۰۰';about.addEventListener('input',updateCount);updateCount();
