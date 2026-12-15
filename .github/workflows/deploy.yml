@@ -19,7 +19,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment-retry.outputs.page_url || steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -38,7 +38,8 @@ jobs:
           for attempt in {1..20}; do
             count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length')
             if [ "$count" -gt 0 ]; then
-              echo "github-pages artifact is visible to the deployment API."
+              echo "Artifact is visible. Allowing the Pages deployment API time to catch up."
+              sleep 10
               exit 0
             fi
             echo "Artifact is not visible yet (attempt $attempt/20); waiting 2 seconds."
@@ -48,4 +49,9 @@ jobs:
           exit 1
       - name: Deploy
         id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Retry deployment if artifact lookup was temporarily unavailable
+        id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
